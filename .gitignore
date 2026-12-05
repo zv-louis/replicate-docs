@@ -1,0 +1,21 @@
+
+# python 
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pycache/
+*.pytest_cache/
+*.mypy_cache/
+*.coverage
+*.egg-info/
+dist/
+build/
+
+# docs
+.data/
+
+# self symbolic link for claude skills
+.claude/skills/replicate-docs
+.agents/skills/replicate-docs
+

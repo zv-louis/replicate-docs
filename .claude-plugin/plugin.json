@@ -1,0 +1,7 @@
+{
+  "name": "replicate-docs",
+  "version": "0.1.3",
+  "description": "PDF やスキャン画像の文書を、見た目そのままに ODT または docx として再現する Claude Code プラグイン",
+  "license": "MIT",
+  "skills": "./skills/"
+}
