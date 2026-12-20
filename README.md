@@ -10,7 +10,9 @@ PDF やスキャン画像の文書を、見た目そのままに ODT または d
     - [4-1. npx skills（推奨）](#4-1-npx-skills推奨)
     - [4-2. npx openskills](#4-2-npx-openskills)
     - [4-3. マーケットプレイス](#4-3-マーケットプレイス)
-    - [4-4. 手元のディレクトリから読み込む](#4-4-手元のディレクトリから読み込む)
+    - [4-4. Codex にプラグインとしてインストールする](#4-4-codex-にプラグインとしてインストールする)
+    - [4-5. 手元のディレクトリから読み込む](#4-5-手元のディレクトリから読み込む)
+    - [4-6. Antigravity にプラグインとしてインストールする](#4-6-antigravity-にプラグインとしてインストールする)
   - [5. 使い方](#5-使い方)
     - [5-1. スキルを使う](#5-1-スキルを使う)
     - [5-2. 作業の流れ](#5-2-作業の流れ)
@@ -22,6 +24,9 @@ replicate-docs は、PDF や画像（jpg・png）の文書を読み取り、位�
 文字の書き起こしではなく、見た目の再現が目的です。
 「Word」「docx」と頼めば docx、指定がなければ ODT で作ります。
 プラグインに入っているスキルは `replicate-docs` の 1 つだけです。
+
+プラグインの定義は、Claude Code・Codex・Antigravity のぶんを、それぞれ別のフォルダに置いてあります（`.claude-plugin/`、`.codex-plugin/`、`.antigravity-plugin/`）。スキル本体（`skills/`）は 3 つで共通です。
+マーケットプレイスは別のリポジトリで管理しています。Claude Code と Codex は、マーケットプレイスからプラグインとして入れられます（[4-3](#4-3-マーケットプレイス)、[4-4](#4-4-codex-にプラグインとしてインストールする)）。Antigravity は、リポジトリから直接入れられます（[4-6](#4-6-antigravity-にプラグインとしてインストールする)）。
 
 プロジェクトの構成、開発の決まり、スクリプトのコマンドは [AGENTS.md](AGENTS.md) にあります。
 Claude が従う手順は [SKILL.md](skills/replicate-docs/SKILL.md) にあります。
@@ -100,14 +105,38 @@ npx openskills install zv-louis/replicate-docs --global
 
 ### 4-3. マーケットプレイス
 
-[zv-plugin-marketplace](https://github.com/zv-louis/zv-plugin-marketplace) から入れられます。Claude Code の中で、次の 2 行を実行します。
+[zv-plugin-marketplace](https://github.com/zv-louis/zv-plugin-marketplace) から、Claude Code にインストールします。Claude Code の中で、次の 2 行を実行します。
 
 ```text
 /plugin marketplace add zv-louis/zv-plugin-marketplace
 /plugin install replicate-docs@zv-plugins
 ```
 
-### 4-4. 手元のディレクトリから読み込む
+マーケットプレイスを追加済みなら、2 行目だけで済みます。
+
+### 4-4. Codex にプラグインとしてインストールする
+
+同じ [zv-plugin-marketplace](https://github.com/zv-louis/zv-plugin-marketplace) から、Codex にもインストールできます。
+ターミナルで、次のコマンドを実行してください。
+
+```bash
+codex plugin marketplace add zv-louis/zv-plugin-marketplace
+codex plugin add replicate-docs@zv-plugins
+```
+
+- マーケットプレイスを追加済みなら、2 行目だけで済みます。
+- 確認は `codex plugin list`、削除は `codex plugin remove replicate-docs` です。
+- マーケットプレイスの更新は `codex plugin marketplace upgrade` です。
+
+インストール後は、Codex CLI または IDE 拡張で新しいセッションを開き、入力欄に次のように入力します。
+
+```text
+$replicate-docs:replicate-docs この PDF を ODT で再現して
+```
+
+`$` を入力して、候補からスキルを選ぶこともできます。
+
+### 4-5. 手元のディレクトリから読み込む
 
 開発中のプラグインを試すときは、このプロジェクトのディレクトリを指定して、Claude Code を起動します。
 
@@ -115,11 +144,27 @@ npx openskills install zv-louis/replicate-docs --global
 claude --plugin-dir <このプロジェクトのパス>
 ```
 
+### 4-6. Antigravity にプラグインとしてインストールする
+
+Antigravity CLI（`agy`）で、GitHub リポジトリまたは手元のディレクトリからインストールできます。
+
+```bash
+# GitHub リポジトリから直接インストールする
+agy plugin install https://github.com/zv-louis/replicate-docs
+
+# 手元に clone したディレクトリからインストールする
+agy plugin install <このプロジェクトのパス>
+```
+
+- 確認は `agy plugin list`、有効化・無効化は `agy plugin enable replicate-docs` / `agy plugin disable replicate-docs`、削除は `agy plugin uninstall replicate-docs` です。
+- インストール後は、Antigravity App（**Customizations** / **Plugins**）と CLI の両方で同じプラグインとして管理できます。
+- ローカルでプラグインの構成を検証するには、`agy plugin validate <このプロジェクトのパス>` を使います。
+
 ## 5. 使い方
 
 ### 5-1. スキルを使う
 
-再現したい PDF や画像を置いたディレクトリで、Claude Code に依頼します。
+再現したい PDF や画像を置いたディレクトリで、Claude Code・Codex・Antigravity などに依頼します。
 
 ```text
 この PDF を ODT で再現して
@@ -127,10 +172,14 @@ claude --plugin-dir <このプロジェクトのパス>
 画像の書式を再現して
 ```
 
-直接呼ぶときの名前は、入れ方で変わります。
+スキルは、名前を指定して直接呼び出すこともできます。呼び出し名は、入れ方で変わります。
 
-- npx 系（4-1・4-2）：`/replicate-docs`
-- プラグイン（4-3・4-4）：`/replicate-docs:replicate-docs`
+| ツール | インストール方法 | 呼び出し名 |
+| --- | --- | --- |
+| Claude Code | スキル単体（4-1、4-2） | `/replicate-docs` |
+| Claude Code | プラグイン（4-3、4-5） | `/replicate-docs:replicate-docs` |
+| Codex | プラグイン（4-4） | `$replicate-docs:replicate-docs` |
+| Antigravity | プラグイン（4-6） | `/replicate-docs` |
 
 ### 5-2. 作業の流れ
 

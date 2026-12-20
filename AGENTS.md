@@ -14,7 +14,9 @@ PDF やスキャン画像（jpg・png）の文書を、見た目そのままに 
 README.md                       プラグインの説明（人向け）
 LICENSE                         ライセンス（MIT）
 AGENTS.md                       開発の決まり（このファイル）
-.claude-plugin/plugin.json      プラグインの定義（name: replicate-docs）
+.claude-plugin/plugin.json      プラグインの定義（Claude Code。name: replicate-docs）
+.codex-plugin/plugin.json       プラグインの定義（Codex）
+.antigravity-plugin/plugin.json プラグインの定義（Antigravity）
 skills/replicate-docs/
 ├── SKILL.md                    スキルの手順（Claude 向け）
 ├── references/                 実行環境で違う情報（必要なものだけ読ませる）
@@ -40,6 +42,13 @@ skills/replicate-docs/
 - `.claude/skills/replicate-docs` は、スキルを手元で読み込ませるための自分自身へのリンク（git の管理外）。
 
 ## 開発の決まり
+
+### プラグインの定義
+
+- プラグインの定義は、ツールごとに別のフォルダに置く。スキル本体（`skills/`）は 3 つで共通。
+  - ルートに `plugin.json` は置かない。Antigravity が複数ツールのリポジトリでルートの `plugin.json` を無視するため。
+  - marketplace は別のリポジトリで管理する。このリポジトリには置かない。
+  - `version`・`description` などは 3 つの `plugin.json` で同じ値にする。変えるときは 3 つとも直す。
 
 ### スクリプト
 
