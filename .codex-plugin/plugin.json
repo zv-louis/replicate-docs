@@ -1,19 +1,19 @@
 {
   "name": "replicate-docs",
   "version": "0.1.3",
-  "description": "PDF やスキャン画像の文書を、見た目そのままに ODT または docx として再現する",
+  "description": "PDFやJPEG, PNGなどの文書画像から、見た目そのままに OpenOffice Document形式文書 (odt) または Microsoft Word形式文書 (docx) として再現する",
   "author": {
     "name": "kanok-one"
   },
   "homepage": "https://github.com/zv-louis/replicate-docs",
   "repository": "https://github.com/zv-louis/replicate-docs",
   "license": "MIT",
-  "keywords": ["pdf", "odt", "docx", "document", "japanese"],
+  "keywords": ["pdf", "odt", "docx", "document"],
   "skills": "./skills/",
   "interface": {
     "displayName": "replicate-docs",
-    "shortDescription": "PDF・画像の文書を ODT・docx で再現する",
-    "longDescription": "PDF やスキャン画像（jpg・png）の文書を、見た目そのままに ODT または docx として再現する。原本と再現を並べて比べ、ずれを直す。",
+    "shortDescription": "PDF・画像の文書を odt・docx で再現する",
+    "longDescription": "PDF やスキャン画像（jpg・png）の文書を、見た目そのままに OpenOffice Document形式文書 (odt) または Microsoft Word形式文書 (docx) として再現する",
     "developerName": "kanok-one",
     "category": "Productivity",
     "capabilities": ["Read", "Write"]

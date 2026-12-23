@@ -2,7 +2,7 @@
   "name": "replicate-docs",
   "displayName": "replicate-docs",
   "version": "0.1.3",
-  "description": "PDF やスキャン画像の文書を、見た目そのままに ODT または docx として再現する",
+  "description": "PDFやJPEG, PNGなどの文書画像から、見た目そのままに OpenOffice Document形式文書 (odt) または Microsoft Word形式文書 (docx) として再現する",
   "author": {
     "name": "kanok-one"
   },
